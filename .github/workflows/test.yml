@@ -17,7 +17,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        game: ['26.1.2', '26.2', '26.3']
+        # An additional game for an existing release has its own tag. Normal runs cover every game.
+        game: ${{ fromJSON(endsWith(github.ref, '+mc26.4') && '["26.4"]' || '["26.1.2","26.2","26.3","26.4"]') }}
     steps:
       - uses: actions/checkout@v4
 

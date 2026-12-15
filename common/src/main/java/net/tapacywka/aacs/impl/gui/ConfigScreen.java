@@ -8,6 +8,7 @@ import net.minecraft.client.input.MouseButtonInfo;
 import net.tapacywka.aacs.impl.version.Game;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.tapacywka.aacs.impl.version.GameScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -34,7 +35,7 @@ import java.util.function.Supplier;
  * The settings screen of an {@link AacsScreen}, as Teyvat Cartographia's: a panel with the tabs, the list of rows that
  * scrolls without steps and dissolves at its edges, its bar, and the buttons at the bottom (the mod's, Reset, Done).
  */
-public final class ConfigScreen extends Screen {
+public final class ConfigScreen extends GameScreen {
     private static final int SECTION_H = 24;
     private static final int TAB_H = Grid.ROW;
     /** Height of the dissolving edges of the list, GUI units. */

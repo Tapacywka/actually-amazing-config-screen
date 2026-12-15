@@ -5,7 +5,6 @@ import com.mojang.blaze3d.textures.FilterMode;
 import com.mojang.blaze3d.textures.GpuSampler;
 import com.mojang.blaze3d.textures.GpuTextureView;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.texture.AbstractTexture;
 
 /**
  * A texture as the mod draws it: its view and how it is sampled (since 26.1 the filter and the edges belong to a
@@ -15,10 +14,6 @@ public record Tex(GpuTextureView view, GpuSampler sampler) {
     /** A texture sampled with its edges clamped, smoothed ({@code linear}) or sharp. */
     public static Tex clamped(GpuTextureView view, boolean linear) {
         return new Tex(view, RenderSystem.getSamplerCache().getClampToEdge(linear ? FilterMode.LINEAR : FilterMode.NEAREST));
-    }
-
-    public static Tex clamped(AbstractTexture texture, boolean linear) {
-        return clamped(texture.getTextureView(), linear);
     }
 
     TextureSetup setup() {
