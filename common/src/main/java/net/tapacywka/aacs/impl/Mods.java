@@ -59,7 +59,7 @@ public final class Mods {
 
     /**
      * The original VulkanMod (Fabric) keeps a texture drawn into with its top row first, OpenGL and VulkanMod-Reforged
-     * (NeoForge) the bottom row first (lesson of Teyvat Cartographia, 30.10.2026).
+     * (NeoForge) the bottom row first.
      */
     private static boolean vulkanTopFirst() {
         if (!vulkan()) return false;

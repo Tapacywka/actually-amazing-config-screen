@@ -1,8 +1,7 @@
 package net.tapacywka.aacs.impl.gui;
 
 /**
- * The tabs of the settings screen when they do not fit in the panel (user request 08.11.2026, variant A of three
- * mockups): each tab as wide as its title needs, in a strip that scrolls sideways between two arrow buttons. Pure: where
+ * The tabs of the settings screen when they do not fit in the panel: each tab as wide as its title needs, in a strip that scrolls sideways between two arrow buttons. Pure: where
  * the strip goes for an arrow or a wheel notch, and for a tab clicked half hidden. Positions are how far the strip is
  * scrolled, in GUI units, 0 with the first tab at the left edge of the view.
  */

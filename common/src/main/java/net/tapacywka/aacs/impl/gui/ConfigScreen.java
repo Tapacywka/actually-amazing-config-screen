@@ -282,7 +282,7 @@ public final class ConfigScreen extends Screen {
             Draw.rect(g, x, y + 2, x + 2, y + Grid.ROW - 2, Theme.GOLD);
             DrawText.text(g, DrawText.fit(label.getString(), (int) (w - 2 - 3 * Grid.GAP - 6)), x + 2 + Grid.GAP, DrawText.textY(y, Grid.ROW), Theme.CREAM, false);
             float ax = x + w - Grid.GAP - 3, ay = y + Grid.ROW / 2f;
-            // White, gold under the pointer and while open (user request 13.11.2026, as a switch row's list arrow).
+            // White, gold under the pointer and while open, as a switch row's list arrow.
             int c = hover || open() ? Theme.GOLD : Theme.WHITE;
             if (open()) Draw.triangle(g, ax - 3, ay - 1.5f, ax + 3, ay - 1.5f, ax, ay + 2f, c);
             else Draw.triangle(g, ax - 1.5f, ay - 3, ax - 1.5f, ay + 3, ax + 2f, ay, c);
@@ -333,8 +333,8 @@ public final class ConfigScreen extends Screen {
             boolean on = get.get();
             float ax = ax(x, w), ay = y + Grid.ROW / 2f;
             if (on && Draw.inRect(mx, my, ax - 6, y, 12, Grid.ROW)) Cursors.want(Cursors.Shape.HAND);
-            // White, gold under the pointer and while its list is open (user request 13.11.2026, as the scroll arrows
-            // and the action link); grey while the switch is off.
+            // White, gold under the pointer and while its list is open, as the scroll arrows
+            // and the action link; grey while the switch is off.
             boolean hover = on && Draw.inRect(mx, my, ax - 6, y, 12, Grid.ROW);
             int c = !on ? Theme.PANEL_LINE : hover || openRow == this ? Theme.GOLD : Theme.WHITE;
             if (openRow == this) Draw.triangle(g, ax - 3, ay - 1.5f, ax + 3, ay - 1.5f, ax, ay + 2f, c);
@@ -414,9 +414,8 @@ public final class ConfigScreen extends Screen {
 
     /**
      * An action ({@link AacsScreen.Tab#action}): the button's text in white (gold under the pointer) at the right end
-     * of an ordinary row, a small arrow after it, underlined under the pointer (user choices 04.11.2026: a full button
-     * did not fit among the settings; white since 08.11.2026, muted it looked switched off); a click hands this screen
-     * to the mod.
+     * of an ordinary row, a small arrow after it, underlined under the pointer (a full button does
+     * not fit among the settings, and a muted text looks switched off); a click hands this screen to the mod.
      */
     private final class ActionRow extends Row {
         /** Room of the arrow after the text. */
@@ -512,8 +511,8 @@ public final class ConfigScreen extends Screen {
         }
 
         /**
-         * How far in from the track's ends the knob's middle stops: the same in both styles (user request 14.11.2026:
-         * the Rounded style's 7 left its sliders and the check boxes set by them a few pixels short of the others).
+         * How far in from the track's ends the knob's middle stops: the same in both styles, so
+         * the sliders of both and the check boxes set by them reach equally far.
          */
         static float knobHalf() {
             return 4;
@@ -610,8 +609,8 @@ public final class ConfigScreen extends Screen {
     private int checkColumns = 1;
 
     /**
-     * Check boxes where a slider's steps would stand ({@link AacsScreen.Tab#checks}, user decision 13.11.2026: Teyvat
-     * Cartographia's pins and paths), so the rows of a tab line up; the value in words right of them; the box's name
+     * Check boxes where a slider's steps would stand ({@link AacsScreen.Tab#checks}), so the rows of
+     * a tab line up; the value in words right of them; the box's name
      * over it under the pointer.
      */
     private final class CheckRow extends Row {
@@ -634,7 +633,7 @@ public final class ConfigScreen extends Screen {
 
         float boxX(float x, float w, int i) {
             float tx0 = x + w / 2, tw0 = w / 2 - valueW - Grid.PAD, half = SliderRow.knobHalf();
-            // One pitch for every check row of the screen (user decision 14.11.2026, variant A): a row with fewer boxes
+            // One pitch for every check row of the screen: a row with fewer boxes
             // keeps the first columns, so two boxes no longer stand at the track's two ends.
             int n = checkColumns;
             return n == 1 ? tx0 + tw0 / 2 : tx0 + half + (tw0 - 2 * half) * i / (n - 1f);
@@ -895,7 +894,7 @@ public final class ConfigScreen extends Screen {
     }
 
     // ------------------------------------------------------------------ tabs: widths follow their titles; a strip that
-    // scrolls between two arrows when they do not fit (user request 08.11.2026)
+    // scrolls between two arrows when they do not fit
 
     /** How far the dissolving ends of the strip of tabs reach, GUI units: a tab's room beside its title. */
     private static final float TAB_FADE = 2 * Grid.GAP;
@@ -1400,7 +1399,7 @@ public final class ConfigScreen extends Screen {
     private boolean scaleCapped;
 
     /**
-     * The settings are never larger than GUI 3 at 1080p (Teyvat Cartographia, user decision 31.10.2026): the scale is
+     * The settings are never larger than GUI 3 at 1080p: the scale is
      * at most the window's height over 360, whole. Also called again on every resize of the window.
      */
     @Override

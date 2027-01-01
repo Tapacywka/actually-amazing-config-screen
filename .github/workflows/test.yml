@@ -1,7 +1,7 @@
 name: Test
 
 on:
-  # Only for a release (user rule 04.11.2026, as in Teyvat Cartographia): the version tags, main's v<version> and
+  # Only for a release: the version tags, main's v<version> and
   # mc26's v<version>+mc26, or by hand.
   push:
     tags: [v*]

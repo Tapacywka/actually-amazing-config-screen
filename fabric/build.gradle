@@ -77,6 +77,6 @@ tasks.named('remapJar') {
 
 tasks.withType(JavaCompile).configureEach {
     // Source file names and line numbers, no tables of local variable names: the library has no mixins, the only
-    // classes Sinytra Connector needs them in (03.11.2026, about 17 KB less).
+    // classes Sinytra Connector needs them in (about 17 KB less).
     options.debugOptions.debugLevel = 'source,lines'
 }
