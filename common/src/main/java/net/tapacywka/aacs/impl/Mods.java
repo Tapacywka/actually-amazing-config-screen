@@ -59,7 +59,7 @@ public final class Mods {
 
     /**
      * VulkanMod before 0.6.9 keeps a texture drawn into with its top row first, OpenGL and later VulkanMod the bottom
-     * row first (lesson of Teyvat Cartographia, 30.10.2026: 0.6.8 for 26.1.2 so, 0.6.9-dev.5 for 26.2 as OpenGL).
+     * row first (0.6.8 for 26.1.2 so, 0.6.9-dev.5 for 26.2 as OpenGL).
      */
     private static boolean vulkanTopFirst() {
         return vulkan() && topFirst(version("vulkanmod"));

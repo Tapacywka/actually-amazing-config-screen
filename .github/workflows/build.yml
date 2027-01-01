@@ -1,7 +1,7 @@
 name: Build
 
 on:
-  # Only for a release (user rule 04.11.2026, as in Teyvat Cartographia): the version tags, main's v<version> and
+  # Only for a release: the version tags, main's v<version> and
   # mc26's v<version>+mc26, or by hand.
   push:
     tags: [v*]
@@ -18,7 +18,7 @@ jobs:
       fail-fast: false
       matrix:
         # An additional game for an existing release has its own tag. Normal runs cover every game.
-        game: ${{ fromJSON(endsWith(github.ref, '+mc26.4') && '["26.4"]' || '["26.1.2","26.2","26.3","26.4"]') }}
+        game: ${{ fromJSON(contains(github.ref, '+mc26.4') && '["26.4.1"]' || '["26.1.2","26.2","26.3","26.4.1"]') }}
     steps:
       - uses: actions/checkout@v4
 

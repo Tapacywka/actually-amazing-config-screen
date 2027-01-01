@@ -16,7 +16,7 @@ sourceSets {
 
 // 26.4 supplies its own LWJGL 3.4.3-mojang. Loom 1.14's legacy library
 // upgrade processors require a numeric patch version.
-if (minecraft_version == '26.4') {
+if (game_source_version == '26.4') {
     loom.libraryProcessors.set([])
 }
 
@@ -27,13 +27,13 @@ repositories {
 // The class tweaker as the game names its classes: the game's renames applied (26.3 moved blaze3d's GPU API to
 // com.mojang.renderpearl, versions/<game>.renames), for Loom in build/ and in the JAR by processResources.
 def classTweaker = file('src/main/resources/aacs.classtweaker')
-def gameRenames = rootProject.file("versions/${minecraft_version}.renames")
+def gameRenames = rootProject.file("versions/${game_source_version}.renames")
 if (gameRenames.exists()) {
     // "old.package.Name new.package.Name" per line, as the class tweaker writes them: old/package/Name
     def pairs = gameRenames.readLines().findAll { it.trim() && !it.trim().startsWith('#') }
             .collect { it.trim().split(/\s+/).collect { name -> name.replace('.', '/') } }
     def rename = { String text ->
-        if (minecraft_version == '26.4') text = text.replaceAll('(?m)^accessible field net/minecraft/client/renderer/RenderPipelines .*', '')
+        if (game_source_version == '26.4') text = text.replaceAll('(?m)^accessible field net/minecraft/client/renderer/RenderPipelines .*', '')
         pairs.each { p -> text = text.replace(p[0], p[1]) }
         return text
     }
@@ -98,6 +98,6 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
     // Source file names and line numbers, no tables of local variable names: the library has no mixins, the only
-    // classes Sinytra Connector needs them in (03.11.2026, about 17 KB less).
+    // classes Sinytra Connector needs them in (about 17 KB less).
     options.debugOptions.debugLevel = 'source,lines'
 }

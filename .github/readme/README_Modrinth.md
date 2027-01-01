@@ -39,8 +39,8 @@
 
 | Minecraft | Loader | You also need |
 |---|---|---|
-| 1.21.1, 26.1.2, 26.2, 26.3, 26.4 | [Fabric](https://github.com/FabricMC/fabric-loader) | nothing (no Fabric API) |
-| 1.21.1, 26.1.2, 26.2, 26.3, 26.4 | [NeoForge](https://github.com/neoforged/NeoForge) | nothing |
+| 1.21.1, 26.1.2, 26.2, 26.3, 26.4, 26.4.1 | [Fabric](https://github.com/FabricMC/fabric-loader) | nothing (no Fabric API) |
+| 1.21.1, 26.1.2, 26.2, 26.3, 26.4, 26.4.1 | [NeoForge](https://github.com/neoforged/NeoForge) | nothing |
 
 Install it with the mods that ask for it, such as [Teyvat Cartographia](https://modrinth.com/mod/teyvat-cartographia): put the file for your game and loader into `mods/` (Prism Launcher, the Modrinth App and the CurseForge App offer it with such a mod by themselves). A mod may also bring it inside its own file; then you install nothing. It is client-side only.
 
